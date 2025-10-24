@@ -1,0 +1,406 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="de">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>SolarYacht Steuer-Vorteile Infografik</title>\
+    <script src="https://cdn.tailwindcss.com"></script>\
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>\
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">\
+    <!-- Chosen Palette: Brilliant Blues (#003F5C, #2F4B7C, #665191, #FFA600) -->\
+    <!-- Application Structure Plan: Eine einzelne, scrollbare Infografik-Seite. Die Erz\'e4hlung beginnt mit dem "Hook" (dem IAB-Sofortvorteil), stellt dann die Grundannahmen vor, visualisiert den direkten Vergleich von IAB vs. AfA, zeigt die kumulierte Ersparnis \'fcber 5 Jahre und schlie\'dft mit den qualitativen Schlussfolgerungen. Diese lineare Erz\'e4hlstruktur wurde gew\'e4hlt, um die komplexen Steuerdaten aus dem Bericht Schritt f\'fcr Schritt aufzuschl\'fcsseln und leicht verdaulich zu machen. -->\
+    <!-- Visualization & Content Choices: \
+        1. Hero-Stats (IAB): HTML/Tailwind "Big Numbers" -> Ziel: Informieren -> Justification: St\'e4rkster "Hook" aus dem Bericht.\
+        2. Grundannahmen: HTML/Tailwind Tabellen -> Ziel: Organisieren -> Justification: Klare Darstellung der Basisdaten.\
+        3. IAB vs. J\'e4hrl. AfA: Chart.js Grouped Bar Chart (Canvas) -> Ziel: Vergleichen -> Justification: Zeigt den Gr\'f6\'dfenunterschied zwischen dem einmaligen IAB-Vorteil und dem laufenden AfA-Vorteil f\'fcr beide Modelle.\
+        4. Kumulierte 5-Jahres-Ersparnis: Chart.js Line Chart (Canvas) -> Ziel: Ver\'e4nderung/Trend -> Justification: Zeigt, wie sich der Gesamtvorteil \'fcber die Zeit aufbaut.\
+        5. Schlussfolgerungen: HTML/Tailwind Cards -> Ziel: Organisieren -> Justification: Pr\'e4sentiert die qualitativen Kernaussagen (NO SVG/Mermaid).\
+        Alle Charts verwenden Chart.js/Canvas und enthalten die erforderliche Tooltip-Konfiguration. -->\
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->\
+    <style>\
+        body \{\
+            font-family: 'Inter', sans-serif;\
+            background-color: #f4f7f6;\
+            color: #1a202c;\
+        \}\
+        .chart-container \{\
+            position: relative;\
+            width: 100%;\
+            max-width: 700px;\
+            margin-left: auto;\
+            margin-right: auto;\
+            height: 350px;\
+            max-height: 400px;\
+        \}\
+        @media (min-width: 768px) \{\
+            .chart-container \{\
+                height: 400px;\
+            \}\
+        \}\
+        .stat-card \{\
+            background-color: #003F5C;\
+            color: white;\
+            padding: 2rem;\
+            border-radius: 0.5rem;\
+            text-align: center;\
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);\
+        \}\
+        .stat-number \{\
+            font-size: 3.75rem;\
+            font-weight: 700;\
+            line-height: 1.2;\
+            color: #FFA600;\
+        \}\
+        .stat-label \{\
+            font-size: 1.125rem;\
+            font-weight: 600;\
+            opacity: 0.9;\
+        \}\
+        h2 \{\
+            font-size: 2.25rem;\
+            font-weight: 700;\
+            color: #003F5C;\
+            margin-bottom: 1.5rem;\
+            text-align: center;\
+        \}\
+        h3 \{\
+            font-size: 1.5rem;\
+            font-weight: 600;\
+            color: #2F4B7C;\
+            margin-bottom: 1rem;\
+        \}\
+        table \{\
+            width: 100%;\
+            border-collapse: collapse;\
+            margin-bottom: 1.5rem;\
+        \}\
+        th, td \{\
+            border: 1px solid #e2e8f0;\
+            padding: 0.75rem 1rem;\
+            text-align: left;\
+        \}\
+        th \{\
+            background-color: #f8fafc;\
+            font-weight: 600;\
+        \}\
+        tbody tr:nth-child(odd) \{\
+            background-color: #ffffff;\
+        \}\
+    </style>\
+</head>\
+<body class="antialiased">\
+\
+    <div class="max-w-5xl mx-auto p-4 md:p-8">\
+\
+        <header class="text-center my-12">\
+            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-900 to-purple-800 mb-4" style="color: #003F5C;">Investieren mit Hebelwirkung</h1>\
+            <p class="text-xl md:text-2xl text-slate-600 max-w-3xl mx-auto">Wie Sie mit SolarYachten und cleveren Steuervorteilen (IAB) Ihre Investition optimieren.</p>\
+        </header>\
+\
+        <section class="my-16">\
+            <h2>Der Sofortvorteil: Bis zu 80.000 \'80</h2>\
+            <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-8">\
+                Der Investitionsabzugsbetrag (IAB) erm\'f6glicht es, bis zu 50% der Anschaffungskosten sofort von Ihrem zu versteuernden Gewinn abzuziehen. Dies wirkt wie eine sofortige Steuererstattung und reduziert Ihre effektiven Investitionskosten.\
+            </p>\
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">\
+                <div class="stat-card">\
+                    <div class="stat-number">\'8080.000</div>\
+                    <div class="stat-label">Sofortige Steuerminderung</div>\
+                    <p class="mt-2 font-medium">Beim Kauf der SolarYacht 90</p>\
+                </div>\
+                <div class="stat-card" style="background-color: #2F4B7C;">\
+                    <div class="stat-number">\'8070.000</div>\
+                    <div class="stat-label">Sofortige Steuerminderung</div>\
+                    <p class="mt-2 font-medium">Beim Kauf der SolarYacht 70</p>\
+                </div>\
+            </div>\
+        </section>\
+\
+        <section class="my-16 p-6 md:p-8 bg-white rounded-lg shadow-lg">\
+            <h2>Die Basis: Grundlegende Annahmen</h2>\
+            <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-8">\
+                Alle Berechnungen basieren auf den Daten des Businessplans und einem angenommenen Steuersatz von 40%. Die Nutzungsdauer f\'fcr die Abschreibung (AfA) betr\'e4gt f\'fcr beide Modelle 8 Jahre.\
+            </p>\
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">\
+                <div class="overflow-x-auto">\
+                    <h3>SolarYacht 90</h3>\
+                    <table>\
+                        <tbody>\
+                            <tr>\
+                                <td class="font-semibold">Anschaffungskosten (AK)</td>\
+                                <td>\'80400.000</td>\
+                            </tr>\
+                            <tr>\
+                                <td class="font-semibold">Maximaler IAB (50%)</td>\
+                                <td>\'80200.000</td>\
+                            </tr>\
+                            <tr>\
+                                <td class="font-semibold">Reduzierte AfA-Basis</td>\
+                                <td>\'80200.000</td>\
+                            </tr>\
+                            <tr>\
+                                <td class="font-semibold">J\'e4hrliche AfA (8 J.)</td>\
+                                <td>\'8025.000</td>\
+                            </tr>\
+                        </tbody>\
+                    </table>\
+                </div>\
+                <div class="overflow-x-auto">\
+                    <h3>SolarYacht 70</h3>\
+                    <table>\
+                        <tbody>\
+                            <tr>\
+                                <td class="font-semibold">Anschaffungskosten (AK)</td>\
+                                <td>\'80350.000</td>\
+                            </tr>\
+                            <tr>\
+                                <td class="font-semibold">Maximaler IAB (50%)</td>\
+                                <td>\'80175.000</td>\
+                            </tr>\
+                            <tr>\
+                                <td class="font-semibold">Reduzierte AfA-Basis</td>\
+                                <td>\'80175.000</td>\
+                            </tr>\
+                            <tr>\
+                                <td class="font-semibold">J\'e4hrliche AfA (8 J.)</td>\
+                                <td>\'8021.875</td>\
+                            </tr>\
+                        </tbody>\
+                    </table>\
+                </div>\
+            </div>\
+        </section>\
+\
+        <section class="my-16">\
+            <h2>Der Steuer-Hebel: Sofort vs. J\'e4hrlich</h2>\
+            <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-8">\
+                Diese Grafik vergleicht den massiven, einmaligen Steuervorteil durch den IAB mit der kleineren, aber stetigen j\'e4hrlichen Steuerersparnis durch die Abschreibung (AfA) bei 40% Steuersatz.\
+            </p>\
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">\
+                <div class="chart-container">\
+                    <canvas id="iabVsAfaChart"></canvas>\
+                </div>\
+            </div>\
+        </section>\
+\
+        <section class="my-16">\
+            <h2>Kumulierte Ersparnis \'fcber 5 Jahre</h2>\
+            <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-8">\
+                So entwickelt sich Ihr Steuervorteil \'fcber die Zeit. Das Diagramm zeigt die Summe aus dem IAB-Sofortvorteil (im Jahr 0) und den aufaddierten j\'e4hrlichen AfA-Ersparnissen.\
+            </p>\
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">\
+                <div class="chart-container">\
+                    <canvas id="cumulativeChart"></canvas>\
+                </div>\
+            </div>\
+        </section>\
+\
+        <section class="my-16">\
+            <h2>Schlussfolgerung & Wichtige Hinweise</h2>\
+            <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-8">\
+                Die Analyse zeigt klar die Hebelwirkung des IAB und die Wichtigkeit einer professionellen Beratung.\
+            </p>\
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">\
+                <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-cyan-700" style="border-color: #003F5C;">\
+                    <h3 class="text-xl font-bold mb-4" style="color: #003F5C;">Schlussfolgerung zur Steueroptimierung</h3>\
+                    <ul class="list-none space-y-3">\
+                        <li class="flex items-start">\
+                            <span class="text-2xl mr-3" style="color: #FFA600;">&#10004;</span>\
+                            <span class="text-slate-700"><strong>Liquidit\'e4tsvorteil im Vorfeld:</strong> Der IAB erm\'f6glicht eine sofortige, hohe Steuerminderung und reduziert die effektiven Anschaffungskosten.</span>\
+                        </li>\
+                        <li class="flex items-start">\
+                            <span class="text-2xl mr-3" style="color: #FFA600;">&#10004;</span>\
+                            <span class="text-slate-700"><strong>Laufende Steuerstundung:</strong> Die j\'e4hrliche AfA reduziert kontinuierlich den zu versteuernden Gewinn \'fcber die gesamte Nutzungsdauer von 8 Jahren.</span>\
+                        </li>\
+                        <li class="flex items-start">\
+                            <span class="text-2xl mr-3" style="color: #FFA600;">&#10004;</span>\
+                            <span class="text-slate-700"><strong>Starker Hebel:</strong> Der IAB-Mechanismus wandelt 50% der AK in eine sofortige steuerliche Gewinnminderung um.</span>\
+                        </li>\
+                    </ul>\
+                </div>\
+                <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-slate-400">\
+                    <h3 class="text-xl font-bold mb-4 text-slate-700">Zus\'e4tzliche Hinweise</h3>\
+                    <ul class="list-none space-y-3">\
+                        <li class="flex items-start">\
+                            <span class="text-2xl mr-3 text-slate-500">&#10148;</span>\
+                            <span class="text-slate-700"><strong>Sonderabschreibung:</strong> Eventuell kann zus\'e4tzlich eine Sonderabschreibung von 40% genutzt werden, um die Steuerlast in den Anfangsjahren weiter zu reduzieren.</span>\
+                        </li>\
+                        <li class="flex items-start">\
+                            <span class="text-2xl mr-3 text-slate-500">&#10148;</span>\
+                            <span class="text-slate-700"><strong>Gewerbliche T\'e4tigkeit:</strong> Voraussetzung ist die Gewinnerzielungsabsicht und die Einstufung als gewerbliche Vermietung.</span>\
+                        </li>\
+                        <li class="flex items-start">\
+                            <span class="text-2xl mr-3 text-red-600">&#9888;</span>\
+                            <span class="text-slate-700"><strong>Keine Steuerberatung:</strong> Dies ist eine Modellrechnung. Bitte konsultieren Sie immer Ihren Steuerberater.</span>\
+                        </li>\
+                    </ul>\
+                </div>\
+            </div>\
+        </section>\
+\
+    </div>\
+\
+    <footer class="text-center p-8 text-slate-500 text-sm">\
+        <p>Infografik basierend auf der "Wirtschaftlichkeitsberechnung inkl. Steuervorteile" (Modellrechnung).</p>\
+    </footer>\
+\
+    <script>\
+        const chartTooltipConfig = \{\
+            plugins: \{\
+                tooltip: \{\
+                    callbacks: \{\
+                        title: function(tooltipItems) \{\
+                            const item = tooltipItems[0];\
+                            let label = item.chart.data.labels[item.dataIndex];\
+                            return Array.isArray(label) ? label.join(' ') : label;\
+                        \},\
+                        label: function(context) \{\
+                            let label = context.dataset.label || '';\
+                            if (label) \{\
+                                label += ': ';\
+                            \}\
+                            if (context.parsed.y !== null) \{\
+                                label += new Intl.NumberFormat('de-DE', \{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 \}).format(context.parsed.y);\
+                            \}\
+                            return label;\
+                        \}\
+                    \}\
+                \}\
+            \}\
+        \};\
+\
+        const chartColors = \{\
+            sy90: '#003F5C',\
+            sy70: '#665191',\
+            sy90_accent: '#FFA600',\
+            sy70_accent: '#D45087',\
+            grid: '#e2e8f0',\
+            text: '#334155'\
+        \};\
+\
+        const barOptions = \{\
+            responsive: true,\
+            maintainAspectRatio: false,\
+            scales: \{\
+                y: \{\
+                    beginAtZero: true,\
+                    ticks: \{ \
+                        color: chartColors.text,\
+                        callback: (val) => `\'80$\{val/1000\}k` \
+                    \},\
+                    grid: \{ color: chartColors.grid \}\
+                \},\
+                x: \{ \
+                    ticks: \{ color: chartColors.text \}, \
+                    grid: \{ display: false \} \
+                \}\
+            \},\
+            ...chartTooltipConfig\
+        \};\
+\
+        const lineOptions = \{\
+            responsive: true,\
+            maintainAspectRatio: false,\
+            scales: \{\
+                y: \{\
+                    beginAtZero: true,\
+                    ticks: \{ \
+                        color: chartColors.text,\
+                        callback: (val) => `\'80$\{val/1000\}k` \
+                    \},\
+                    grid: \{ color: chartColors.grid \}\
+                \},\
+                x: \{ \
+                    ticks: \{ color: chartColors.text \}, \
+                    grid: \{ display: false \} \
+                \}\
+            \},\
+            ...chartTooltipConfig\
+        \};\
+\
+        const iabVsAfaData = \{\
+            labels: ['SolarYacht 90', 'SolarYacht 70'],\
+            datasets: [\
+                \{\
+                    label: 'Sofort-Ersparnis (IAB)',\
+                    data: [80000, 70000],\
+                    backgroundColor: chartColors.sy90,\
+                \},\
+                \{\
+                    label: 'J\'e4hrl. Ersparnis (AfA)',\
+                    data: [10000, 8750],\
+                    backgroundColor: chartColors.sy90_accent,\
+                \}\
+            ]\
+        \};\
+\
+        const cumulativeData = \{\
+            labels: ['Jahr 0 (IAB)', 'Jahr 1', 'Jahr 2', 'Jahr 3', 'Jahr 4', 'Jahr 5'],\
+            datasets: [\
+                \{\
+                    label: 'SY 90 Kumulierte Ersparnis',\
+                    data: [80000, 90000, 100000, 110000, 120000, 130000],\
+                    borderColor: chartColors.sy90,\
+                    backgroundColor: chartColors.sy90 + '33',\
+                    fill: true,\
+                    tension: 0.1\
+                \},\
+                \{\
+                    label: 'SY 70 Kumulierte Ersparnis',\
+                    data: [70000, 78750, 87500, 96250, 105000, 113750],\
+                    borderColor: chartColors.sy70,\
+                    backgroundColor: chartColors.sy70 + '33',\
+                    fill: true,\
+                    tension: 0.1\
+                \}\
+            ]\
+        \};\
+\
+        window.onload = function() \{\
+            const iabCtx = document.getElementById('iabVsAfaChart').getContext('2d');\
+            new Chart(iabCtx, \{\
+                type: 'bar',\
+                data: iabVsAfaData,\
+                options: \{\
+                    ...barOptions,\
+                    plugins: \{\
+                        ...barOptions.plugins,\
+                        title: \{\
+                            display: true,\
+                            text: 'Vergleich: Einmaliger IAB vs. J\'e4hrliche AfA-Ersparnis',\
+                            color: chartColors.text,\
+                            font: \{ size: 16 \}\
+                        \}\
+                    \}\
+                \}\
+            \});\
+\
+            const cumCtx = document.getElementById('cumulativeChart').getContext('2d');\
+            new Chart(cumCtx, \{\
+                type: 'line',\
+                data: cumulativeData,\
+                options: \{\
+                    ...lineOptions,\
+                    plugins: \{\
+                        ...lineOptions.plugins,\
+                        title: \{\
+                            display: true,\
+                            text: 'Kumulierte Steuerersparnis (IAB + AfA) \'fcber 5 Jahre',\
+                            color: chartColors.text,\
+                            font: \{ size: 16 \}\
+                        \}\
+                    \}\
+                \}\
+            \});\
+        \};\
+    </script>\
+</body>\
+</html>\
+}
